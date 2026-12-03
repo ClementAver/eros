@@ -7,7 +7,8 @@ use core::any::Any;
 use core::fmt;
 use core::marker::PhantomData;
 use core::ops::Deref;
-
+use std::error::Error;
+use tracing::{debug, error, info, trace, warn};
 #[cfg(feature = "context")]
 use crate::context::ContextFrame;
 use crate::context::ContextValue;
@@ -133,11 +134,31 @@ impl ErrorUnion {
         OutSet: TypeSet,
         OutSet::Variants: Contains<T, Index>,
     {
-        // todo when https://github.com/rust-lang/rust/issues/63084 is stabilized we should retstrict `T` from being `ErrorUnionVec` here and maybe elsewhere so it uses the correct construction function such that formatting is how we want it. Today if it uses `.union()` then it becomes how we want it.
-        ErrorUnion {
+        // todo when https://github.com/rust-lang/rust/issues/63084 is stabilized
+        // we should retstrict `T` from being `ErrorUnionVec` here and maybe elsewhere so it uses
+        // the correct construction function such that formatting is how we want it.
+        // Today if it uses `.union()` then it becomes how we want it.
+        let error_union = ErrorUnion {
             inner: ErrorUnionInner::new(t),
             _pd: PhantomData,
+        };
+        #[cfg(feature = "tracing")]
+        {
+            if cfg!(feature = "max_level_trace") {
+                trace!("{error_union:?}", );
+            } else if cfg!(feature = "max_level_debug") {
+                debug!("{error_union:?}");
+            } else if cfg!(feature = "max_level_info") {
+                info!("{error_union:?}");
+            } else if cfg!(feature = "max_level_warn") {
+                warn!("{error_union:?}");
+            } else if cfg!(feature = "max_level_error") {
+                error!("{error_union:?}");
+            } else {
+                warn!("{error_union:?}");
+            }
         }
+        error_union
     }
 
     #[allow(unused)] // Used with anyhow feature
