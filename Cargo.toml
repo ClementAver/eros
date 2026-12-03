@@ -2,3 +2,4 @@
 resolver = "3"
 members = ["rs/eros", "rs/eros-macros", "rs/eros-no-std-test", "rs/eros-no-alloc-test", "rs/eros-classify-test"]
 exclude = []
+publish = ["kellnr"]
