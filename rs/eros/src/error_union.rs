@@ -7,7 +7,7 @@ use core::any::Any;
 use core::fmt;
 use core::marker::PhantomData;
 use core::ops::Deref;
-use std::error::Error;
+#[cfg(feature = "tracing")]
 use tracing::{debug, error, info, trace, warn};
 #[cfg(feature = "context")]
 use crate::context::ContextFrame;
