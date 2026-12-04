@@ -144,15 +144,15 @@ impl ErrorUnion {
         };
         #[cfg(feature = "tracing")]
         {
-            if cfg!(feature = "max_level_trace") {
+            if cfg!(feature = "tracing_level_trace") {
                 trace!("{error_union:?}", );
-            } else if cfg!(feature = "max_level_debug") {
+            } else if cfg!(feature = "tracing_level_debug") {
                 debug!("{error_union:?}");
-            } else if cfg!(feature = "max_level_info") {
+            } else if cfg!(feature = "tracing_level_info") {
                 info!("{error_union:?}");
-            } else if cfg!(feature = "max_level_warn") {
+            } else if cfg!(feature = "tracing_level_warn") {
                 warn!("{error_union:?}");
-            } else if cfg!(feature = "max_level_error") {
+            } else if cfg!(feature = "tracing_level_error") {
                 error!("{error_union:?}");
             } else {
                 warn!("{error_union:?}");
