@@ -70,8 +70,8 @@ json = ["alloc", "dep:serde_json"]
 # Needed to enable one of the following max_lvl
 tracing = ["dep:tracing"]
 # Defines the `tracing::Level` of logs when `ErrorUnion::new` is invoqued.
-max_level_debug = ["tracing"]
-max_level_error = ["tracing"]
-max_level_info = ["tracing"]
-max_level_trace = ["tracing"]
-max_level_warn = ["tracing"]
+tracing_level_debug = ["tracing"]
+tracing_level_error = ["tracing"]
+tracing_level_info = ["tracing"]
+tracing_level_trace = ["tracing"]
+tracing_level_warn = ["tracing"]
